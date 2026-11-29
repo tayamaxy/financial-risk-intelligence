@@ -13,3 +13,18 @@ methodological choices here.
   Git folders.
 - Consequences — An editable install makes the package importable during
   local development. The initial package has zero runtime dependencies.
+
+## 002 — Pinned source and full Bronze snapshot
+
+- Context — The official dataset is published as daily pickles. Databricks
+  Free Edition restricts outbound internet access.
+- Decision — Fetch the exact official Git commit locally, read the trusted
+  pickles with pandas, and write one verified PyArrow Parquet snapshot. Use
+  signed 64-bit integers for identifiers, time offsets, and labels, double
+  precision for amounts, and timezone-naive microsecond timestamps for Spark.
+- Decision — Manually stage the revision-named file in a managed Unity Catalog
+  volume. Replace the complete managed Delta table in one operation and record
+  the source Git revision in the table properties.
+- Consequences — The full source can be reproduced from the pinned commit.
+  Sequential reruns leave one complete snapshot and create Delta history.
+  Cloud execution requires the uploaded file and Unity Catalog permissions.
