@@ -221,3 +221,30 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project data and model outputs
+/data/
+/artifacts/
+/models/
+/mlruns/
+/mlartifacts/
+/mlflow.db
+*.pkl
+*.pickle
+*.joblib
+
+# Local environment and credentials
+.env.*
+!.env.example
+/.aws/
+.databrickscfg
+credentials.json
+secrets.toml
+*.pem
+*.key
+
+# Local editors and macOS
+.idea/
+.vscode/
+*.code-workspace
+.DS_Store
