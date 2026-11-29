@@ -28,3 +28,18 @@ methodological choices here.
 - Consequences — The full source can be reproduced from the pinned commit.
   Sequential reruns leave one complete snapshot and create Delta history.
   Cloud execution requires the uploaded file and Unity Catalog permissions.
+
+## 003 — Training-window exploratory data analysis
+
+- Context — EDA informs feature hypotheses before experimental design.
+  Using future observations for that purpose would compromise evaluation.
+- Decision — Pin the Bronze Delta version per run. Inspect the full snapshot
+  for structure and date metadata, then restrict descriptive analysis to a
+  provisional calendar-based training split. Define final windows and fraud
+  label maturity during experimental design.
+- Decision — Use all training rows for Spark aggregations. Collect grouped
+  summaries and cap the transaction-level plotting samples by fraud class.
+  Use transaction weights and population variances to decompose amount
+  variability. Keep scenario codes confined to diagnostics.
+- Consequences — The EDA describes simulated training activity and helps
+  formulate features to evaluate under a separate point-in-time protocol.

@@ -17,9 +17,10 @@ needed to take a model from a baseline to monitored batch inference.
    lifecycle management, batch inference, and monitoring.
 5. Explore a tool-calling ML engineering agent and a financial risk dashboard.
 
-The repository includes local dataset acquisition and a Databricks Bronze
-ingestion notebook. See the [architecture](docs/architecture.md) and the
-[dataset acquisition and upload instructions](docs/dataset.md).
+The repository includes local dataset acquisition, Databricks Bronze
+ingestion, and a training-window EDA notebook. See the
+[architecture](docs/architecture.md), [dataset runbook](docs/dataset.md), and
+[EDA report and Databricks run instructions](docs/eda-report.md).
 
 ## Technology stack
 

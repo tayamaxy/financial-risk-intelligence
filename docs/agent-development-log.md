@@ -35,3 +35,21 @@ review or testing, any corrections, and the validation performed.
 - Python 3.12.6 validation passed with six pytest tests, Ruff lint, and Ruff
   format checks. All three Python notebook cells compiled locally. The
   Databricks setup, ingest, verification, and rerun remain to be executed.
+
+## Task 003 — Exploratory data analysis
+
+- The agent implemented a Databricks source notebook that pins a Bronze
+  version, checks snapshot quality, and restricts statistical analysis to
+  provisional training dates. The reusable Python helpers define the calendar
+  split and combine customer summaries using transaction-frequency weights.
+- A five-day synthetic fixture exposed a split rounding collision. The
+  helper now reserves a calendar day for each split, with a regression test.
+  The synthetic run also checked holdout exclusion, an empty training day,
+  population variance closure and chart rendering. A duplicate-ID fixture
+  confirmed the quality gate stops the analysis.
+- Python 3.12.6 validation passed with 14 pytest tests and both Ruff checks.
+  Local PySpark 4.0.2 executed the analysis cells on the synthetic fixtures
+  and the pinned local Parquet snapshot. The valid inputs each rendered nine
+  figures. The smoke runner substituted a local DataFrame for the Databricks
+  Delta read. Unity Catalog, version history and Serverless output remain
+  unverified. Empirical findings are pending Databricks execution.
